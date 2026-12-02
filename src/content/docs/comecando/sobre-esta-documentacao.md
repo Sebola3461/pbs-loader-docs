@@ -13,7 +13,7 @@ A [referência da API](/pbs-loader-docs/referencia/) lista cada classe, propried
 
 | Item | Versão |
 |---|---|
-| API do SDK (`Sdk.Versao`) | 2.0.0 |
+| API do SDK (`Sdk.Versao`) | 2.2.0 |
 | Jogo | 307 |
 | MelonLoader | 0.7.3 |
 

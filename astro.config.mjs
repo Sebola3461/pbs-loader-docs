@@ -39,6 +39,10 @@ export default defineConfig({
 					label: 'Guias',
 					items: [{ autogenerate: { directory: 'guias' } }],
 				},
+				{
+					label: 'Criar ônibus (Fase Extra)',
+					items: [{ autogenerate: { directory: 'extra' } }],
+				},
 				...(hasReference ? [{ label: 'Referência da API', items: referenceSidebar }] : []),
 			],
 			plugins: [
