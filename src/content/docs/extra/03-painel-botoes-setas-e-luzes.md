@@ -91,6 +91,8 @@ Qualquer ícone do painel (seta esquerda/direita, farol alto, bateria, freio de 
 
 :::tip[Iluminação geral do painel de instrumentos]
 Para os mostradores e teclas iluminarem à noite ou ao ligar a meia-luz/farol, use um objeto com material **Emissivo** (ou overlay com texto translúcido) configurado com `Tipo = Mostrar` e `Valor = jogo.eletrica e jogo.farol`!
+
+Veja exemplos passo a passo no Blender e em `pacote.toml` em [Tutoriais práticos: faróis, setas e botões](../06-receitas-farois-setas-e-chaves/).
 :::
 
 ## 4. Como configurar ponteiros (velocímetro, RPM, pressão do ar, temperatura)

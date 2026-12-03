@@ -97,6 +97,10 @@ Para iluminar de verdade a pista, o salão interno ou a cabine:
 2. Marque **Papel = `Luz real`**. Quando o objeto já é uma `Light` do Blender, **Tipo (`spot`/`ponto`), Cor e Abertura do cone (`angulo`)** vêm automaticamente da própria Light.
 3. Configure **Acende quando** (ex.: `jogo.farol`, `jogo.farol_alto`, `jogo.luz_interna_1`, `jogo.re`), **Intensidade**, **Alcance (m)** e **Atmosfera (feixe volumétrico)** (`0` desliga o cone visível; `1.0` a `3.0` desenha o feixe volumétrico na névoa/noite).
 
+:::note[Quer fazer a lente do farol ou a lanterna brilhar também?]
+A **Luz real** ilumina o ambiente, mas não altera o material da malha. Para fazer a lente do farol, lanternas, setas ou luz de freio acenderem com brilho próprio, veja o passo a passo completo em [Tutoriais práticos: faróis, setas e botões](../06-receitas-farois-setas-e-chaves/).
+:::
+
 ## 4. Materiais PBR e chuva no vidro (`Material`)
 
 Selecione qualquer objeto que tenha um material e abra a seção **Material** na aba **Extra**:
