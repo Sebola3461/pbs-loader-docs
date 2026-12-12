@@ -43,6 +43,10 @@ export default defineConfig({
 					label: 'Criar ônibus (Fase Extra)',
 					items: [{ autogenerate: { directory: 'extra' } }],
 				},
+				{
+					label: 'Multiplayer',
+					items: [{ autogenerate: { directory: 'multiplayer' } }],
+				},
 				...(hasReference ? [{ label: 'Referência da API', items: referenceSidebar }] : []),
 			],
 			plugins: [
