@@ -16,7 +16,7 @@ Você pode rodar o servidor no seu próprio PC (para jogar em rede local ou com 
 | Item | Papel | Onde conseguir |
 |---|---|---|
 | **ASP.NET Core Runtime 8.0** | Runtime necessário na máquina do servidor (Windows x64, Linux x64 ou Linux ARM64) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0) |
-| **Kit `mp-servidor`** | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md` | [`mp-servidor-0.4.1.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.4.1) |
+| **Kit `mp-servidor`** | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md` | [`mp-servidor-0.5.0.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.5.0) |
 | **Mods em `.zip` (mapa e ônibus)** | Arquivos `.zip` do mapa e dos ônibus clássicos (não precisa descompactar manualmente nem abrir o jogo) | Sua coleção de mods |
 
 :::note[Ônibus suportados]
@@ -27,7 +27,7 @@ O servidor suporta **ônibus de mod clássico** (arquivos `.ini` com modelos `.3
 
 ## Passo 1 — Baixar e extrair o `mp-servidor`
 
-1. Baixe o arquivo **`mp-servidor-0.4.1.zip`** na página do [release mp-servidor 0.4.1](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.4.1).
+1. Baixe o arquivo **`mp-servidor-0.5.0.zip`** na página do [release mp-servidor 0.5.0](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.5.0).
 2. Extraia para uma pasta dedicada (por exemplo `C:\ServidorPBSU` no Windows ou `/opt/pbsu-servidor` no Linux).
 3. Copie `servidor.exemplo.toml` para **`servidor.toml`** e altere o nome do servidor (e a senha, se quiser) em `[servidor]`.
 
@@ -90,6 +90,10 @@ auto_preparar = true
 | `conteudo.onibus` | `[]` | Lista dos `.ini` permitidos, ou `[]` / `["*"]` para detectar todos automaticamente. |
 | `conteudo.auto_preparar` | `false` *(no exemplo: `true`)* | Quando `true`, extrai `.zip`, gera pacotes visuais sem o jogo na subida e monitora novos `.zip` a cada 10 s. |
 | `conteudo.url_base` | *(vazio)* | Endereço `http://` ou `https://` de CDN/servidor estático externo (sem `?consulta` nem `#fragmento`). |
+| `trafego.habilitado` | `true` | Ativa o tráfego AI leve simulado pelo servidor nos trilhos do mapa (4 Hz por raio). |
+| `trafego.max_veiculos` | `40` | Limite global de veículos AI ativos simultaneamente (`0` a `120`). |
+| `trafego.raio_metros` | `220` | Raio de spawn e visibilidade do tráfego AI ao redor dos jogadores (`80` a `400` m). |
+| `trafego.max_por_jogador` | `24` | Máximo de veículos AI enviados por jogador por atualização (`1` a `48`). |
 
 :::caution[Nunca compartilhe `servidor.toml` nem `identidade.key`]
 O `servidor.toml` pode conter a senha do servidor e `identidade.key` é a chave criptográfica que prova a identidade do seu servidor para os jogadores. Guarde backup de ambos fora da máquina, mas nunca publique ou coloque dentro de `pasta_preparada`.
