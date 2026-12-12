@@ -1,11 +1,11 @@
 ---
 title: Criar e subir um servidor multiplayer
-description: "Passo a passo completo para baixar o mp-servidor, configurar o servidor.toml, preparar mapa e ônibus (LOD0/LOD1/LOD2), abrir portas e subir o servidor no Windows ou Linux."
+description: "Passo a passo completo para baixar o mp-servidor, soltar os mods em .zip nas pastas de mapa e ônibus, subir o servidor automático no Windows ou Linux e abrir portas."
 sidebar:
   order: 1
 ---
 
-O **Multiplayer do PBSLoader** (`PBSLoaderCommonMultiplayer`) usa arquitetura de **servidor dedicado** (`mp-servidor`): o processo do servidor não roda o Unity nem precisa de placa de vídeo — ele cuida da autenticação, do relé UDP de posições/luzes/passageiros e da entrega estática (HTTP) dos blocos do mapa e dos ônibus.
+O **Multiplayer do PBSLoader** (`PBSLoaderCommonMultiplayer`) usa arquitetura de **servidor dedicado** (`mp-servidor`): o processo do servidor não roda o Unity nem precisa de placa de vídeo — ele extrai os mods em `.zip`, gera automaticamente os pacotes visuais (**LOD0 / LOD1 / LOD2**) direto dos `.3ds`, cuida da autenticação, do relé UDP de posições/luzes/portas/passageiros e entrega os blocos por HTTP.
 
 Você pode rodar o servidor no seu próprio PC (para jogar em rede local ou com amigos) ou em uma **VPS Linux ou Windows** 24/7.
 
@@ -16,27 +16,31 @@ Você pode rodar o servidor no seu próprio PC (para jogar em rede local ou com 
 | Item | Papel | Onde conseguir |
 |---|---|---|
 | **ASP.NET Core Runtime 8.0** | Runtime necessário na máquina do servidor (Windows x64, Linux x64 ou Linux ARM64) | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0) |
-| **Kit `mp-servidor`** | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md` | [`mp-servidor-0.1.0.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/pbsloadercommonmultiplayer-v0.1.0) |
-| **Mods originais (mapa e ônibus)** | Pasta do mapa e mods clássicos de ônibus que o servidor vai oferecer | Sua pasta de mods do jogo |
-| **Proton Bus Simulator + PBSLoader** | Necessário **apenas no seu PC** para exportar os pacotes visuais dos ônibus (a VPS não precisa do jogo) | [Releases do pbsu-loader](https://github.com/Sebola3461/pbsu-loader/releases) |
+| **Kit `mp-servidor`** | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md` | [`mp-servidor-0.4.0.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.4.0) |
+| **Mods em `.zip` (mapa e ônibus)** | Arquivos `.zip` do mapa e dos ônibus clássicos (não precisa descompactar manualmente nem abrir o jogo) | Sua coleção de mods |
 
-:::note[Ônibus suportados na v1]
-A versão `0.1.0` oferece suporte a **ônibus de mod clássico** (arquivos `.ini` na pasta `buses/`). Ônibus da Fase Extra ficam para versões futuras.
+:::note[Ônibus suportados]
+O servidor suporta **ônibus de mod clássico** (arquivos `.ini` com modelos `.3ds`). Ônibus com modelos criptografados (`.3ds.protonbus.c1`) não podem ser convertidos sem o jogo — para esses casos opcionais, veja a seção de exportação pelo jogo mais abaixo.
 :::
 
 ---
 
 ## Passo 1 — Baixar e extrair o `mp-servidor`
 
-1. Baixe o arquivo **`mp-servidor-0.1.0.zip`** na página do [release PBSLoaderCommonMultiplayer 0.1.0](https://github.com/Sebola3461/pbsu-loader/releases/tag/pbsloadercommonmultiplayer-v0.1.0).
+1. Baixe o arquivo **`mp-servidor-0.4.0.zip`** na página do [release mp-servidor 0.4.0](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.4.0).
 2. Extraia para uma pasta dedicada (por exemplo `C:\ServidorPBSU` no Windows ou `/opt/pbsu-servidor` no Linux).
-3. Copie `servidor.exemplo.toml` para **`servidor.toml`**.
+3. Copie `servidor.exemplo.toml` para **`servidor.toml`** e altere o nome do servidor (e a senha, se quiser) em `[servidor]`.
 
 ---
 
-## Passo 2 — Configurar o `servidor.toml`
+## Passo 2 — Soltar os mods em `.zip` nas pastas
 
-Edite o `servidor.toml` com o nome do servidor, porta, mapa e a lista de ônibus permitidos:
+Crie as pastas `mods/mapas` e `mods/onibus` dentro da pasta do servidor (ou rode o servidor uma vez para criá-las) e coloque os arquivos `.zip`:
+
+- **`mods/mapas/`** — solte o `.zip` do **mapa** (funciona tanto se o `.map.txt` estiver na raiz do zip quanto dentro de uma pasta embrulho).
+- **`mods/onibus/`** — solte quantos `.zip` de **ônibus clássicos** quiser.
+
+Você **não precisa** preencher o nome do mapa nem listar cada `.ini` no `servidor.toml`! Com a configuração padrão (`auto_preparar = true`, `nome = ""`, `onibus = []`), o servidor descobre tudo sozinho.
 
 ```toml
 [servidor]
@@ -46,28 +50,24 @@ max_jogadores = 32
 max_por_ip = 4
 # Deixe vazio para servidor aberto (sem senha).
 senha = ""
-# Chave privada ECDSA P-256 gerada automaticamente na primeira subida.
-# Guarde backup deste arquivo; nunca o coloque dentro de conteudo.pasta_preparada.
 identidade = "identidade.key"
 
 [mapa]
-# Nome exato da pasta do mapa dentro de conteudo.pasta_mapas.
-nome = "GraficosLab"
+# Vazio = detecta automaticamente o .map.txt encontrado em pasta_mapas (inclusive vindo de .zip).
+nome = ""
 
 [log]
-# Pasta dos logs de sessão em JSONL (sessao-AAAAMMDD.jsonl).
 pasta = "logs"
 
 [conteudo]
-# Pastas de onde "mp-servidor preparar" lê os mods originais (somente leitura).
-pasta_onibus = "C:/ModsPBSU/buses"
-pasta_mapas = "C:/ModsPBSU/maps"
-# Pasta de saída com catalogo.json, manifestos/ e blocos/ (servida por HTTP).
+# Basta soltar os mods em .zip (ou já extraídos) dentro destas pastas:
+pasta_onibus = "mods/onibus"
+pasta_mapas = "mods/mapas"
 pasta_preparada = "conteudo"
-# Lista de arquivos .ini de ônibus clássicos permitidos no servidor.
-onibus = [
-    "MeuOnibus.ini",
-]
+# Vazio [] ou ["*"] = inclui automaticamente todos os ônibus válidos encontrados em pasta_onibus.
+onibus = []
+# true = extrai novos .zip, gera pacotes visuais (.3ds -> DXT/LOD) sem precisar do jogo e atualiza o catálogo sozinho.
+auto_preparar = true
 # Opcional: URL pública (CDN / R2 / Nginx) para tirar a banda de download da VPS.
 # url_base = "https://cdn.exemplo.com/pbsu/conteudo"
 ```
@@ -82,12 +82,13 @@ onibus = [
 | `servidor.max_por_ip` | `4` | Limite de conexões simultâneas vindas do mesmo IP (`1` a `64`). |
 | `servidor.senha` | `""` | Senha opcional (até 128 caracteres). Vazio = servidor aberto. |
 | `servidor.identidade` | `"identidade.key"` | Caminho da chave privada ECDSA P-256. **Nunca** coloque dentro de `pasta_preparada`. |
-| `mapa.nome` | *(obrigatório)* | Nome exato da pasta do mapa dentro de `conteudo.pasta_mapas`. |
+| `mapa.nome` | `""` | Nome do mapa (sem `.map.txt`). Pode ficar vazio quando `auto_preparar = true` e houver 1 mapa em `pasta_mapas`. |
 | `log.pasta` | `"logs"` | Diretório onde os logs `sessao-AAAAMMDD.jsonl` são gravados. |
-| `conteudo.pasta_onibus` | `""` | Pasta de origem com os mods de ônibus (somente leitura durante `preparar`). |
-| `conteudo.pasta_mapas` | `""` | Pasta de origem com os mods de mapas (somente leitura durante `preparar`). |
+| `conteudo.pasta_onibus` | `""` | Pasta onde ficam os `.zip` (ou pastas extraídas) dos mods de ônibus. |
+| `conteudo.pasta_mapas` | `""` | Pasta onde fica o `.zip` (ou pasta extraída) do mod de mapa. |
 | `conteudo.pasta_preparada` | `"conteudo"` | Pasta de saída com `catalogo.json`, `manifestos/` e `blocos/`. |
-| `conteudo.onibus` | `[]` | Lista dos arquivos `.ini` dos ônibus permitidos no servidor. |
+| `conteudo.onibus` | `[]` | Lista dos `.ini` permitidos, ou `[]` / `["*"]` para detectar todos automaticamente. |
+| `conteudo.auto_preparar` | `false` *(no exemplo: `true`)* | Quando `true`, extrai `.zip`, gera pacotes visuais sem o jogo na subida e monitora novos `.zip` a cada 10 s. |
 | `conteudo.url_base` | *(vazio)* | Endereço `http://` ou `https://` de CDN/servidor estático externo (sem `?consulta` nem `#fragmento`). |
 
 :::caution[Nunca compartilhe `servidor.toml` nem `identidade.key`]
@@ -96,65 +97,13 @@ O `servidor.toml` pode conter a senha do servidor e `identidade.key` é a chave 
 
 ---
 
-## Passo 3 — Preparar conteúdo e exportar o visual dos ônibus
-
-Os ônibus remotos que aparecem no mapa usam pacotes otimizados de visualização (**LOD2 / LOD1 / LOD0**) para manter o jogo leve mesmo com dezenas de jogadores. A preparação acontece em **3 etapas rápidas** (sempre no seu PC com o jogo instalado):
-
-### 3.1. Primeira preparação (catálogo inicial e blocos)
-
-Na pasta do servidor:
-
-```powershell
-.\mp-servidor.exe preparar
-```
-
-O comando lê o mapa e os ônibus listados em `servidor.toml`, compacta os arquivos em blocos Brotli endereçados por SHA-256 e grava `catalogo.json`, `manifestos/` e `blocos/` dentro de `conteudo/` (`pasta_preparada`).
-
-### 3.2. Exportar pacotes visuais dos ônibus pelo jogo
-
-Na pasta onde está instalado o **Proton Bus Simulator** (com o PBSLoader + `PBSLoaderCommonMultiplayer` instalados):
-
-```powershell
-& ".\Proton Bus Simulator.exe" `
-  --pbsloadercommonmultiplayer-exportar="C:\ServidorPBSU\conteudo" `
-  --pbsloadercommoninterface-partida `
-  --pbsloadercommoninterface-mapa=GraficosLab
-```
-
-Troque `C:\ServidorPBSU\conteudo` pelo caminho completo da sua `pasta_preparada` e `GraficosLab` por um mapa leve instalado no seu jogo (ele serve apenas para carregar a cena de exportação).
-
-O jogo vai carregar automaticamente cada ônibus da lista, extrair malhas, texturas DXT e luzes para `conteudo/visual-bruto/`, gravar o relatório em `UserData/PBSLoaderCommonMultiplayer/exportacao.txt` e **fechar sozinho** ao terminar.
-
-### 3.3. Segunda preparação (gerar LOD0, LOD1 e LOD2)
-
-De volta à pasta do servidor, rode `preparar` novamente:
-
-```powershell
-.\mp-servidor.exe preparar
-```
-
-Agora o servidor lê `visual-bruto/`, gera os níveis progressivos **LOD0**, **LOD1** e **LOD2** (simplificando malhas e reduzindo texturas do LOD2 para ~1,3 MB por ônibus) e inclui os pacotes visuais no `catalogo.json`.
-
-:::tip[Quando você for subir para uma VPS Linux]
-Você **não precisa** instalar o jogo nem copiar os mods originais (`pasta_onibus`/`pasta_mapas`) nem `visual-bruto/` para a VPS!
-
-Envie para a VPS apenas:
-- Os binários do `mp-servidor`
-- `servidor.toml` (e `identidade.key`, se já existir)
-- `conteudo/catalogo.json`, `conteudo/manifestos/` e `conteudo/blocos/` (ou suba esses três para uma CDN — veja [VPS, CDN e segurança](../02-vps-cdn-e-seguranca/))
-:::
-
----
-
-## Passo 4 — Subir o servidor
+## Passo 3 — Subir o servidor
 
 ### No Windows
 
 ```powershell
 .\mp-servidor.exe servir
 ```
-
-*(Você também pode especificar outro arquivo de configuração com `--config outro.toml` tanto em `preparar` quanto em `servir`.)*
 
 ### No Linux (VPS)
 
@@ -168,7 +117,15 @@ Envie para a VPS apenas:
    dotnet mp-servidor.dll servir
    ```
 
-Na primeira subida, o console gera `identidade.key` e exibe a impressão digital curta do servidor (ex.: `Identidade: 18c4-03f3-d979-c678`).
+O que acontece automaticamente na subida:
+1. Os `.zip` novos em `mods/mapas` e `mods/onibus` são extraídos (zips já importados são pulados via `.zips-importados.json`).
+2. Cada ônibus clássico `.3ds` tem suas malhas, texturas DXT1/DXT5 e luzes convertidas **sem precisar do jogo** e compactadas nos três níveis **LOD0, LOD1 e LOD2**.
+3. O catálogo (`conteudo/catalogo.json`), os manifestos e os blocos Brotli são gravados e servidos por HTTP.
+4. Na primeira subida, o console gera `identidade.key` e exibe a impressão digital curta do servidor (ex.: `Identidade: 18c4-03f3-d979-c678`).
+
+:::tip[Adicionar novos ônibus sem derrubar o servidor]
+Com `auto_preparar = true`, basta jogar um novo `.zip` de ônibus dentro de `mods/onibus/` com o servidor rodando: em até **10 segundos** ele extrai, gera os LODs e atualiza o catálogo em tempo real!
+:::
 
 ### Rodar 24/7 no Linux com `systemd`
 
@@ -204,7 +161,24 @@ sudo journalctl -u pbsu-mp -f
 
 ---
 
-## Passo 5 — Liberar portas (UDP e TCP)
+## Modo avançado: preparar manualmente e ônibus protegidos (`.c1`)
+
+- Se preferir preparar o conteúdo antes de subir (ou montar os blocos para subir para uma CDN), rode:
+  ```powershell
+  .\mp-servidor.exe preparar
+  ```
+- Se algum mod de ônibus usar modelo criptografado (`.3ds.protonbus.c1`), o console avisará que ele não pôde ser convertido automaticamente. Para incluir o visual desse mod específico, você ainda pode exportá-lo no seu PC com o jogo instalado:
+  ```powershell
+  & ".\Proton Bus Simulator.exe" `
+    --pbsloadercommonmultiplayer-exportar="C:\ServidorPBSU\conteudo" `
+    --pbsloadercommoninterface-partida `
+    --pbsloadercommoninterface-mapa=GraficosLab
+  ```
+  Depois rode `.\mp-servidor.exe preparar` novamente para gerar os LODs dele.
+
+---
+
+## Passo 4 — Liberar portas (UDP e TCP)
 
 O servidor usa **o mesmo número de porta** (padrão **`7777`**) nos dois protocolos:
 
