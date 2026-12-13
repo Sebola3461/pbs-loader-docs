@@ -16,7 +16,7 @@ Você pode rodar o servidor no seu próprio PC (para jogar em rede local ou com 
 | Item                               | Papel                                                                                                  | Onde conseguir                                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | **ASP.NET Core Runtime 8.0**       | Runtime necessário na máquina do servidor (Windows x64, Linux x64 ou Linux ARM64)                      | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0)                                        |
-| **Kit `mp-servidor`**              | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md`                                         | [`mp-servidor-0.6.0.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.0) |
+| **Kit `mp-servidor`**              | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md`                                         | [`mp-servidor-0.6.1.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.1) |
 | **Mods em `.zip` (mapa e ônibus)** | Arquivos `.zip` do mapa e dos ônibus clássicos (não precisa descompactar manualmente nem abrir o jogo) | Sua coleção de mods                                                                                             |
 
 :::note[Ônibus suportados]
@@ -27,7 +27,7 @@ O servidor suporta **ônibus de mod clássico** (arquivos `.ini` com modelos `.3
 
 ## Passo 1 — Baixar e extrair o `mp-servidor`
 
-1. Baixe o arquivo **`mp-servidor-0.6.0.zip`** na página do [release mp-servidor 0.6.0](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.0).
+1. Baixe o arquivo **`mp-servidor-0.6.1.zip`** na página do [release mp-servidor 0.6.1](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.1).
 2. Extraia para uma pasta dedicada (por exemplo `C:\ServidorPBSU` no Windows ou `/opt/pbsu-servidor` no Linux).
 3. Copie `servidor.exemplo.toml` para **`servidor.toml`** e altere o nome do servidor (e a senha, se quiser) em `[servidor]`.
 
@@ -81,29 +81,29 @@ url = "https://diretorio.pbs-loader.tech"
 
 ### Referência completa das chaves
 
-| Seção / Chave              | Padrão                         | Descrição                                                                                                       |
-| -------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `servidor.nome`            | `"Servidor PBSU"`              | Nome exibido na Lista de Servidores do jogo.                                                                    |
-| `servidor.porta`           | `7777`                         | Porta usada **tanto em UDP quanto em TCP** (`1024` a `65535`).                                                  |
-| `servidor.max_jogadores`   | `32`                           | Limite de jogadores simultâneos (`1` a `64`; v1 mira 32).                                                       |
-| `servidor.max_por_ip`      | `4`                            | Limite de conexões simultâneas vindas do mesmo IP (`1` a `64`).                                                 |
-| `servidor.senha`           | `""`                           | Senha opcional (até 128 caracteres). Vazio = servidor aberto.                                                   |
-| `servidor.identidade`      | `"identidade.key"`             | Caminho da chave privada ECDSA P-256. **Nunca** coloque dentro de `pasta_preparada`.                            |
-| `mapa.nome`                | `""`                           | Nome do mapa (sem `.map.txt`). Pode ficar vazio quando `auto_preparar = true` e houver 1 mapa em `pasta_mapas`. |
-| `log.pasta`                | `"logs"`                       | Diretório onde os logs `sessao-AAAAMMDD.jsonl` são gravados.                                                    |
-| `conteudo.pasta_onibus`    | `""`                           | Pasta onde ficam os `.zip` (ou pastas extraídas) dos mods de ônibus.                                            |
-| `conteudo.pasta_mapas`     | `""`                           | Pasta onde fica o `.zip` (ou pasta extraída) do mod de mapa.                                                    |
-| `conteudo.pasta_preparada` | `"conteudo"`                   | Pasta de saída com `catalogo.json`, `manifestos/` e `blocos/`.                                                  |
-| `conteudo.onibus`          | `[]`                           | Lista dos `.ini` permitidos, ou `[]` / `["*"]` para detectar todos automaticamente.                             |
-| `conteudo.auto_preparar`   | `false` _(no exemplo: `true`)_ | Quando `true`, extrai `.zip`, gera pacotes visuais sem o jogo na subida e monitora novos `.zip` a cada 10 s.    |
-| `conteudo.url_base`        | _(vazio)_                      | Endereço `http://` ou `https://` de CDN/servidor estático externo (sem `?consulta` nem `#fragmento`).           |
-| `trafego.habilitado`       | `true`                         | Ativa o tráfego AI leve simulado pelo servidor nos trilhos do mapa (4 Hz por raio).                             |
-| `trafego.max_veiculos`     | `40`                           | Limite global de veículos AI ativos simultaneamente (`0` a `120`).                                              |
-| `trafego.raio_metros`      | `220`                          | Raio de spawn e visibilidade do tráfego AI ao redor dos jogadores (`80` a `400` m).                             |
-| `trafego.max_por_jogador`     | `24`                                  | Máximo de veículos AI enviados por jogador por atualização (`1` a `48`).                                        |
-| `diretorio.publico`           | `false`                               | Quando `true`, anuncia o servidor na **Lista Pública** dentro do jogo (heartbeat assinado a cada 45 s).         |
-| `diretorio.endereco_publico`  | `""`                                  | Domínio ou IP público opcional a anunciar (sem porta). Vazio = usa o IP público detectado pelo diretório.       |
-| `diretorio.url`               | `"https://diretorio.pbs-loader.tech"` | Endereço HTTP/HTTPS do serviço de diretório público.                                                            |
+| Seção / Chave                | Padrão                                | Descrição                                                                                                       |
+| ---------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `servidor.nome`              | `"Servidor PBSU"`                     | Nome exibido na Lista de Servidores do jogo.                                                                    |
+| `servidor.porta`             | `7777`                                | Porta usada **tanto em UDP quanto em TCP** (`1024` a `65535`).                                                  |
+| `servidor.max_jogadores`     | `32`                                  | Limite de jogadores simultâneos (`1` a `64`; v1 mira 32).                                                       |
+| `servidor.max_por_ip`        | `4`                                   | Limite de conexões simultâneas vindas do mesmo IP (`1` a `64`).                                                 |
+| `servidor.senha`             | `""`                                  | Senha opcional (até 128 caracteres). Vazio = servidor aberto.                                                   |
+| `servidor.identidade`        | `"identidade.key"`                    | Caminho da chave privada ECDSA P-256. **Nunca** coloque dentro de `pasta_preparada`.                            |
+| `mapa.nome`                  | `""`                                  | Nome do mapa (sem `.map.txt`). Pode ficar vazio quando `auto_preparar = true` e houver 1 mapa em `pasta_mapas`. |
+| `log.pasta`                  | `"logs"`                              | Diretório onde os logs `sessao-AAAAMMDD.jsonl` são gravados.                                                    |
+| `conteudo.pasta_onibus`      | `""`                                  | Pasta onde ficam os `.zip` (ou pastas extraídas) dos mods de ônibus.                                            |
+| `conteudo.pasta_mapas`       | `""`                                  | Pasta onde fica o `.zip` (ou pasta extraída) do mod de mapa.                                                    |
+| `conteudo.pasta_preparada`   | `"conteudo"`                          | Pasta de saída com `catalogo.json`, `manifestos/` e `blocos/`.                                                  |
+| `conteudo.onibus`            | `[]`                                  | Lista dos `.ini` permitidos, ou `[]` / `["*"]` para detectar todos automaticamente.                             |
+| `conteudo.auto_preparar`     | `false` _(no exemplo: `true`)_        | Quando `true`, extrai `.zip`, gera pacotes visuais sem o jogo na subida e monitora novos `.zip` a cada 10 s.    |
+| `conteudo.url_base`          | _(vazio)_                             | Endereço `http://` ou `https://` de CDN/servidor estático externo (sem `?consulta` nem `#fragmento`).           |
+| `trafego.habilitado`         | `true`                                | Ativa o tráfego AI leve simulado pelo servidor nos trilhos do mapa (4 Hz por raio).                             |
+| `trafego.max_veiculos`       | `40`                                  | Limite global de veículos AI ativos simultaneamente (`0` a `120`).                                              |
+| `trafego.raio_metros`        | `220`                                 | Raio de spawn e visibilidade do tráfego AI ao redor dos jogadores (`80` a `400` m).                             |
+| `trafego.max_por_jogador`    | `24`                                  | Máximo de veículos AI enviados por jogador por atualização (`1` a `48`).                                        |
+| `diretorio.publico`          | `false`                               | Quando `true`, anuncia o servidor na **Lista Pública** dentro do jogo (heartbeat assinado a cada 45 s).         |
+| `diretorio.endereco_publico` | `""`                                  | Domínio ou IP público opcional a anunciar (sem porta). Vazio = usa o IP público detectado pelo diretório.       |
+| `diretorio.url`              | `"https://diretorio.pbs-loader.tech"` | Endereço HTTP/HTTPS do serviço de diretório público.                                                            |
 
 :::caution[Nunca compartilhe `servidor.toml` nem `identidade.key`]
 O `servidor.toml` pode conter a senha do servidor e `identidade.key` é a chave criptográfica que prova a identidade do seu servidor para os jogadores. Guarde backup de ambos fora da máquina, mas nunca publique ou coloque dentro de `pasta_preparada`.
