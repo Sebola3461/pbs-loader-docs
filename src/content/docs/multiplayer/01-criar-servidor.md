@@ -16,7 +16,8 @@ Você pode rodar o servidor no seu próprio PC (para jogar em rede local ou com 
 | Item                               | Papel                                                                                                  | Onde conseguir                                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | **ASP.NET Core Runtime 8.0**       | Runtime necessário na máquina do servidor (Windows x64, Linux x64 ou Linux ARM64)                      | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/8.0)                                        |
-| **Kit `mp-servidor`**              | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md`                                         | [`mp-servidor-0.6.3.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.3) |
+| **Kit `mp-servidor`**              | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md`                                         | [`mp-servidor-0.6.2.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.2) |
+| **Kit `mp-servidor`**              | Executável do servidor, `servidor.exemplo.toml` e `LEIA-ME.md`                                         | [`mp-servidor-0.6.4.zip` no release](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.4) |
 | **Mods em `.zip` (mapa e ônibus)** | Arquivos `.zip` do mapa e dos ônibus clássicos (não precisa descompactar manualmente nem abrir o jogo) | Sua coleção de mods                                                                                             |
 
 :::note[Ônibus suportados]
@@ -27,9 +28,10 @@ O servidor suporta **ônibus de mod clássico** (arquivos `.ini` com modelos `.3
 
 ## Passo 1 — Baixar e extrair o `mp-servidor`
 
-1. Baixe o arquivo **`mp-servidor-0.6.3.zip`** na página do [release mp-servidor 0.6.3](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.3).
-2. Extraia para uma pasta dedicada (por exemplo `C:\ServidorPBSU` no Windows ou `/opt/pbsu-servidor` no Linux).
-3. Copie `servidor.exemplo.toml` para **`servidor.toml`** e altere o nome do servidor (e a senha, se quiser) em `[servidor]`.
+1. Baixe o arquivo **`mp-servidor-0.6.2.zip`** na página do [release mp-servidor 0.6.2](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.2).
+1. Baixe o arquivo **`mp-servidor-0.6.4.zip`** na página do [release mp-servidor 0.6.4](https://github.com/Sebola3461/pbsu-loader/releases/tag/mp-servidor-v0.6.4).
+1. Extraia para uma pasta dedicada (por exemplo `C:\ServidorPBSU` no Windows ou `/opt/pbsu-servidor` no Linux).
+1. Copie `servidor.exemplo.toml` para **`servidor.toml`** e altere o nome do servidor (e a senha, se quiser) em `[servidor]`.
 
 ---
 
